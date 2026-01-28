@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pagar — Mini Shop</title>
+  <link rel="stylesheet" href="index.css">
+  <style>main{padding:20px} form{max-width:600px;margin:0 auto} label{display:block;margin-top:10px} input,select{padding:8px;width:100%;box-sizing:border-box} button{background:var(--accent);color:#fff;border:0;padding:10px;width:100%;margin-top:20px;border-radius:8px;font-weight:700}</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <div class="logo"><div class="badge">MS</div><div style="line-height:1">Mini Shop</div></div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Inicio</a>
+        <a href="cart.html">Carrito</a>
+        <a href="checkout.html">Pagar</a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle-mobile" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+  <main>
+    <h1>Finalizar compra</h1>
+    <form id="checkout-form">
+      <h2>Información de envío</h2>
+      <label for="name">Nombre completo</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Correo electrónico</label>
+      <input type="email" id="email" required>
+
+      <label for="address">Dirección</label>
+      <input type="text" id="address" required>
+
+      <label for="city">Ciudad</label>
+      <input type="text" id="city" required>
+
+      <h2>Información de pago</h2>
+      <label for="card-number">Número de tarjeta</label>
+      <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+
+      <label for="expiry">Fecha de expiración</label>
+      <input type="text" id="expiry" placeholder="MM/YY" required>
+
+      <label for="cvv">CVV</label>
+      <input type="text" id="cvv" required>
+
+      <button type="submit">Confirmar pedido</button>
+    </form>
+  </main>
+  <footer style="padding:18px">© 2026 Mini Shop</footer>
+  <script src="index.js" defer></script>
+  <script>
+    const form = document.getElementById('checkout-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Pedido confirmado. ¡Gracias por tu compra!');
+      localStorage.removeItem('cart');
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Carrito — Mini Shop</title>
+  <link rel="stylesheet" href="../css/index.css">
+  <style>main{padding:20px}</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=50&h=50&fit=crop" alt="Bandera de los Sombrero de Paja" style="border-radius:50%;margin-right:10px;">
+                <div>
+                    <div style="line-height:1; font-weight:700;">Mini Shop</div>
+                    <div style="font-size:11px;opacity:0.85;margin-top:2px">Tech</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="../index.html" class="nav-link">Inicio</a>
+                <div class="nav-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">Productos</a>
+                    <div class="dropdown-menu">
+                        <a href="celulares.html">Celulares</a>
+                        <a href="laptops.html">Laptops</a>
+                    </div>
+                </div>
+                <a href="build-pc.html" class="nav-link">Armar PC</a>
+                <a href="cart.html" class="nav-link">Carrito</a>
+            </nav>
+            <div class="sidebar-tab">&lt;</div>
+        </aside>
+        <main class="main-content">
+  <main>
+    <h1>Tu carrito</h1>
+    <div id="cart-items"></div>
+    <div id="cart-total" style="margin-top:20px;font-weight:700"></div>
+    <p><a href="checkout.html" id="checkout-btn" style="background:var(--accent-2);color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;display:inline-block;margin-top:10px">Proceder al pago</a></p>
+        </main>
+    </div>
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Mini Shop</h4>
+                <p>Tu tienda de tecnología. Especializados en productos premium y configuraciones personalizadas.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p>Email: samuel.brand181@pascualbravo.edu.co</p>
+                <p>Teléfono: +57 ...</p>
+                <p>Dirección: ...</p>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="/pages/celulares.html">Celulares</a></li>
+                    <li><a href="/pages/laptops.html">Laptops</a></li>
+                    <li><a href="/pages/build-pc.html">Armar PC</a></li>
+                    <li><a href="/pages/cart.html">Carrito</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Síguenos</h4>
+                <p>Redes sociales y más información próximamente.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Hecho por el programador Samuel Brand Gaviria</h4>
+                <img src="https://images.unsplash.com/photo-1565688534245-05d6b5be184a?w=200&h=100&fit=crop" alt="Institución Educativa" style="width:100%;max-width:200px;border-radius:8px;">
+                <p>Proyecto desarrollado con pasión por la tecnología.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Mini Shop. Todos los derechos reservados. Diseñado con pasión por la tecnología.</p>
+        </div>
+    </footer>
+  <script src="../js/index.js" defer></script>
+  <script>
+    // Funcionalidad del carrito
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+    const checkoutBtn = document.getElementById('checkout-btn');
+
+    function loadCart() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      cartItems.innerHTML = '';
+      let total = 0;
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p>Tu carrito está vacío.</p>';
+        checkoutBtn.style.display = 'none';
+        return;
+      }
+      cart.forEach((item, index) => {
+        const itemDiv = document.createElement('div');
+        itemDiv.style.border = '1px solid #ddd';
+        itemDiv.style.padding = '10px';
+        itemDiv.style.marginBottom = '10px';
+        itemDiv.innerHTML = `
+          <h3>${item.name}</h3>
+          <p>Precio: $${item.price} COP</p>
+          ${item.components ? `<p>Componentes: ${item.components.join(', ')}</p>` : ''}
+          <button onclick="removeFromCart(${index})">Eliminar</button>
+        `;
+        cartItems.appendChild(itemDiv);
+        total += item.price;
+      });
+      cartTotal.textContent = `Total: $${total.toFixed(2)} COP`;
+    }
+
+    function removeFromCart(index) {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      loadCart();
+    }
+
+    // Añadir productos desde URL params (para enlaces de añadir al carrito)
+    const urlParams = new URLSearchParams(window.location.search);
+    const product = urlParams.get('product');
+    if (product) {
+      const products = {
+        iphone14: { name: 'iPhone 14', price: 3196000 },
+        macbookpro: { name: 'MacBook Pro 14', price: 7996000 },
+        rtx4090: { name: 'RTX 4090', price: 6396000 },
+        ryzen9: { name: 'Ryzen 9 7950X', price: 2396000 },
+        galaxys23: { name: 'Samsung Galaxy S23', price: 3196000 },
+        samsungs24: { name: 'Samsung Galaxy S24', price: 3996000 },
+        macbookair: { name: 'MacBook Air M2', price: 4796000 },
+        rtx4080: { name: 'RTX 4080', price: 4796000 },
+        ryzen7: { name: 'Ryzen 7 7700X', price: 1596000 },
+        galaxytab: { name: 'Samsung Galaxy Tab S9', price: 3596000 }
+      };
+      if (products[product]) {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        cart.push(products[product]);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        window.history.replaceState({}, '', 'cart.html'); // Limpiar URL
+      }
+    }
+
+    loadCart();
+  </script>
+</body>
+</html>

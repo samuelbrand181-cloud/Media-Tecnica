@@ -1,0 +1,120 @@
+{
+  "celulares": [
+    {
+      "id": "iphone14",
+      "name": "iPhone 14",
+      "price": 3196000,
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&h=300&fit=crop",
+      "description": "Cámara avanzada, chip A15",
+      "specs": ["Pantalla: 6.1\" Super Retina XDR", "Cámara: 48 MP con modo nocturno", "Batería: Hasta 20 horas"]
+    },
+    {
+      "id": "iphone15",
+      "name": "iPhone 15",
+      "price": 3996000,
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&h=300&fit=crop",
+      "description": "USB-C, Dynamic Island",
+      "specs": ["Pantalla: 6.1\" Super Retina XDR", "Cámara: 50 MP", "Batería: Hasta 23 horas"]
+    },
+    {
+      "id": "galaxys23",
+      "name": "Samsung Galaxy S23",
+      "price": 3196000,
+      "image": "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=300&h=300&fit=crop",
+      "description": "Pantalla AMOLED, cámara triple",
+      "specs": ["Pantalla: 6.1\" Dynamic AMOLED 2X", "Cámara: 50MP principal", "Procesador: Snapdragon 8 Gen 2"]
+    },
+    {
+      "id": "galaxys24",
+      "name": "Samsung Galaxy S24",
+      "price": 3996000,
+      "image": "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=300&h=300&fit=crop",
+      "description": "IA integrada, batería duradera",
+      "specs": ["Pantalla: 6.2\" Dynamic AMOLED 2X", "Cámara: 50MP", "Procesador: Snapdragon 8 Gen 3"]
+    },
+    {
+      "id": "pixel8",
+      "name": "Google Pixel 8",
+      "price": 2796000,
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&h=300&fit=crop",
+      "description": "Android puro, IA avanzada",
+      "specs": ["Pantalla: 6.2\" OLED", "Cámara: 50MP", "Batería: 4575mAh"]
+    },
+    {
+      "id": "oneplus11",
+      "name": "OnePlus 11",
+      "price": 2796000,
+      "image": "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=300&h=300&fit=crop",
+      "description": "Carga rápida, gaming móvil",
+      "specs": ["Pantalla: 6.7\" AMOLED", "Cámara: 50MP", "Carga: 100W"]
+    }
+  ],
+  "laptops": [
+    {
+      "id": "macbookair",
+      "name": "MacBook Air M2",
+      "price": 4796000,
+      "image": "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=300&h=300&fit=crop",
+      "description": "Chip M2, batería todo el día",
+      "specs": ["Chip: M2", "RAM: 8GB", "Almacenamiento: 256GB SSD"]
+    },
+    {
+      "id": "macbookpro",
+      "name": "MacBook Pro 14\"",
+      "price": 7996000,
+      "image": "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=300&h=300&fit=crop",
+      "description": "Chip M3, pantalla Liquid Retina",
+      "specs": ["Chip: M3", "RAM: 16GB", "Pantalla: 14.2\""]
+    },
+    {
+      "id": "xps13",
+      "name": "Dell XPS 13",
+      "price": 4800000,
+      "image": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=300&h=300&fit=crop",
+      "description": "Intel i7, pantalla InfinityEdge",
+      "specs": ["Procesador: Intel i7", "RAM: 16GB", "Pantalla: 13.4\""]
+    },
+    {
+      "id": "razerblade",
+      "name": "Razer Blade 15",
+      "price": 10000000,
+      "image": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=300&h=300&fit=crop",
+      "description": "Intel i9, RTX 4070, gaming",
+      "specs": ["Procesador: Intel i9", "GPU: RTX 4070", "RAM: 16GB"]
+    },
+    {
+      "id": "thinkpad",
+      "name": "Lenovo ThinkPad X1",
+      "price": 7200000,
+      "image": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=300&h=300&fit=crop",
+      "description": "Intel i7, durabilidad extrema",
+      "specs": ["Procesador: Intel i7", "RAM: 16GB", "Teclado: ThinkPad"]
+    },
+    {
+      "id": "asusrog",
+      "name": "ASUS ROG Zephyrus G15",
+      "price": 7200000,
+      "image": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=300&h=300&fit=crop",
+      "description": "Ryzen 9, RTX 4070, gaming",
+      "specs": ["Procesador: Ryzen 9", "GPU: RTX 4070", "RAM: 16GB"]
+    }
+  ],
+  "accesorios": [
+    {
+      "id": "cargador",
+      "name": "Cargador Rápido USB-C",
+      "price": 116000,
+      "image": "https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=300&h=300&fit=crop",
+      "description": "Carga rápida para dispositivos móviles",
+      "specs": ["Potencia: 20W", "Compatibilidad: USB-C"]
+    },
+    {
+      "id": "audifonos",
+      "name": "Audífonos Inalámbricos",
+      "price": 396000,
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop",
+      "description": "Sonido de alta calidad, cancelación de ruido",
+      "specs": ["Batería: 30 horas", "Conexión: Bluetooth 5.0"]
+    }
+  ]
+}

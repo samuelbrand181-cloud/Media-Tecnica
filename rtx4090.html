@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RTX 4090 — Mini Shop</title>
+  <link rel="stylesheet" href="index.css">
+  <style>main{padding:20px}</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <div class="logo"><div class="badge">MS</div><div style="line-height:1">Mini Shop</div></div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Inicio</a>
+        <a href="index.html">Productos</a>
+        <a href="cart.html">Carrito</a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle-mobile" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+  <main>
+    <h1>NVIDIA GeForce RTX 4090</h1>
+    <section style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+      <div style="width:260px;flex:0 0 260px">
+        <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?w=400&h=400&fit=crop" alt="RTX 4090" class="product-hero" />
+      </div>
+      <div style="max-width:640px">
+        <p>La GPU más potente para gaming y creación de contenido. Arquitectura Ada Lovelace con 24GB GDDR6X.</p>
+        <ul>
+          <li>Arquitectura: Ada Lovelace</li>
+          <li>Memoria: 24GB GDDR6X</li>
+          <li>Velocidad: Hasta 2.52 GHz</li>
+          <li>Consumo: 450W</li>
+        </ul>
+        <p><a href="cart.html?product=rtx4090">Añadir al carrito</a> · <a href="index.html">Ver más productos</a></p>
+      </div>
+    </section>
+  </main>
+  <footer style="padding:18px">© 2026 Mini Shop</footer>
+  <script src="index.js" defer></script>
+</body>
+</html>

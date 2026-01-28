@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Celulares — Mini Shop</title>
+    <link rel="stylesheet" href="../css/index.css">
+  <style>main{padding:20px} .brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px} .brand{text-decoration:none;color:inherit;display:block;background:var(--card-bg);border-radius:12px;padding:20px;text-align:center;box-shadow:0 8px 20px rgba(2,6,23,0.1);transition:transform 0.3s ease} .brand:hover{transform:translateY(-4px)} .brand img{width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:15px} .brand h3{margin:0 0 10px 0;font-size:20px} .brand p{margin:0;color:#666}</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=50&h=50&fit=crop" alt="Bandera de los Sombrero de Paja" style="border-radius:50%;margin-right:10px;">
+                <div>
+                    <div style="line-height:1; font-weight:700;">Mini Shop</div>
+                    <div style="font-size:11px;opacity:0.85;margin-top:2px">Tech</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="../index.html" class="nav-link">Inicio</a>
+                <div class="nav-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">Productos</a>
+                    <div class="dropdown-menu">
+                        <a href="celulares.html">Celulares</a>
+                        <a href="laptops.html">Laptops</a>
+                    </div>
+                </div>
+                <a href="build-pc.html" class="nav-link">Armar PC</a>
+                <a href="cart.html" class="nav-link">Carrito</a>
+            </nav>
+            <div class="sidebar-tab">&lt;</div>
+        </aside>
+        <main class="main-content">
+  <main>
+    <div class="breadcrumbs">
+        <a href="../index.html">Inicio</a> <span>&gt;</span> Celulares
+    </div>
+    <h1>Celulares</h1>
+    <p>¡Descubre los mejores celulares de todas las marcas! ¡Rendimiento top y precios competitivos!</p>
+    <div class="filters">
+        <select id="price-filter">
+            <option value="">Filtrar por precio</option>
+            <option value="low">Menos de $3.000.000</option>
+            <option value="high">Más de $3.000.000</option>
+        </select>
+        <select id="brand-filter">
+            <option value="">Filtrar por marca</option>
+            <option value="Apple">Apple</option>
+            <option value="Samsung">Samsung</option>
+            <option value="Google">Google</option>
+            <option value="OnePlus">OnePlus</option>
+        </select>
+    </div>
+    <div class="products-grid" id="products-grid">
+        <!-- Productos cargados dinámicamente -->
+    </div>
+        </main>
+    </div>
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Mini Shop</h4>
+                <p>Tu tienda de tecnología. Especializados en productos premium y configuraciones personalizadas.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p>Email: samuel.brand181@pascualbravo.edu.co</p>
+                <p>Teléfono: +57 ...</p>
+                <p>Dirección: ...</p>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="/pages/celulares.html">Celulares</a></li>
+                    <li><a href="/pages/laptops.html">Laptops</a></li>
+                    <li><a href="/pages/build-pc.html">Armar PC</a></li>
+                    <li><a href="/pages/cart.html">Carrito</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Síguenos</h4>
+                <p>Redes sociales y más información próximamente.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Hecho por el programador Samuel Brand Gaviria</h4>
+                <img src="https://images.unsplash.com/photo-1565688534245-05d6b5be184a?w=200&h=100&fit=crop" alt="Institución Educativa" style="width:100%;max-width:200px;border-radius:8px;">
+                <p>Proyecto desarrollado con pasión por la tecnología.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Mini Shop. Todos los derechos reservados. Diseñado con pasión por la tecnología.</p>
+        </div>
+    </footer>
+    <script src="../js/index.js" defer></script>
+  <script>
+    let products = [];
+    fetch('../products.json')
+      .then(response => response.json())
+      .then(data => {
+        products = data.celulares;
+        displayProducts(products);
+      });
+
+    function displayProducts(prods) {
+      const grid = document.getElementById('products-grid');
+      grid.innerHTML = '';
+      prods.forEach(prod => {
+        const div = document.createElement('div');
+        div.className = 'product';
+        div.innerHTML = `
+          <img src="${prod.image}" alt="${prod.name}">
+          <h3>${prod.name}</h3>
+          <p>${prod.description}</p>
+          <p class="price">$${prod.price.toLocaleString()} COP</p>
+          <button onclick="addToCart('${prod.name}', ${prod.price})">Agregar al carrito</button>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    document.getElementById('price-filter').addEventListener('change', filterProducts);
+    document.getElementById('brand-filter').addEventListener('change', filterProducts);
+
+    function filterProducts() {
+      const priceFilter = document.getElementById('price-filter').value;
+      const brandFilter = document.getElementById('brand-filter').value;
+      let filtered = products;
+      if (priceFilter === 'low') {
+        filtered = filtered.filter(p => p.price < 3000000);
+      } else if (priceFilter === 'high') {
+        filtered = filtered.filter(p => p.price >= 3000000);
+      }
+      if (brandFilter) {
+        filtered = filtered.filter(p => p.name.includes(brandFilter));
+      }
+      displayProducts(filtered);
+    }
+  </script>
+</body>
+</html>

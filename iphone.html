@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>iPhone — Mini Shop</title>
+  <link rel="stylesheet" href="index.css">
+  <style>main{padding:20px}</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <div class="logo"><div class="badge">MS</div><div style="line-height:1">Mini Shop</div></div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Inicio</a>
+        <a href="products.html">Productos</a>
+        <a href="apple-brand.html">Apple</a>
+        <a href="cart.html">Carrito</a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle-mobile" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+  <main>
+    <h1>iPhone 14</h1>
+    <section style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+      <div style="width:260px;flex:0 0 260px">
+        <img src="assets/iphone-illustration.svg" alt="iPhone 14" class="product-hero" width="100%" />
+      </div>
+      <div style="max-width:640px">
+        <p>iPhone 14 con cámara avanzada, pantalla OLED y rendimiento optimizado. Disponible en 128GB y 256GB.</p>
+        <ul>
+          <li>Pantalla: 6.1" Super Retina XDR</li>
+          <li>Cámara: 48 MP con modo nocturno</li>
+          <li>Batería: Hasta 20 horas de reproducción</li>
+        </ul>
+        <p><a href="cart.html?product=iphone14">Añadir al carrito</a> · <a href="index.html">Ver más productos</a></p>
+      </div>
+    </section>
+    <section class="reviews">
+      <h2>Reseñas</h2>
+      <div id="reviews-list"></div>
+      <div class="add-review">
+        <h3>Agregar reseña</h3>
+        <textarea id="review-text" placeholder="Escribe tu reseña..."></textarea>
+        <select id="review-stars">
+          <option value="5">★★★★★</option>
+          <option value="4">★★★★☆</option>
+          <option value="3">★★★☆☆</option>
+          <option value="2">★★☆☆☆</option>
+          <option value="1">★☆☆☆☆</option>
+        </select>
+        <button id="submit-review">Enviar</button>
+      </div>
+    </section>
+  </main>
+  <footer style="padding:18px">© 2026 Mini Shop</footer>
+  <script src="index.js" defer></script>
+  <script>
+    const reviewsList = document.getElementById('reviews-list');
+    const reviewText = document.getElementById('review-text');
+    const reviewStars = document.getElementById('review-stars');
+    const submitReview = document.getElementById('submit-review');
+
+    function loadReviews() {
+      const reviews = JSON.parse(localStorage.getItem('reviews-iphone14') || '[]');
+      reviewsList.innerHTML = '';
+      reviews.forEach(review => {
+        const div = document.createElement('div');
+        div.className = 'review';
+        div.innerHTML = `<p class="stars">${'★'.repeat(review.stars)}${'☆'.repeat(5 - review.stars)}</p><p>${review.text}</p>`;
+        reviewsList.appendChild(div);
+      });
+    }
+
+    submitReview.addEventListener('click', () => {
+      const text = reviewText.value.trim();
+      const stars = parseInt(reviewStars.value);
+      if (text) {
+        const reviews = JSON.parse(localStorage.getItem('reviews-iphone14') || '[]');
+        reviews.push({ text, stars });
+        localStorage.setItem('reviews-iphone14', JSON.stringify(reviews));
+        reviewText.value = '';
+        loadReviews();
+      }
+    });
+
+    loadReviews();
+  </script>
+</body>
+</html>

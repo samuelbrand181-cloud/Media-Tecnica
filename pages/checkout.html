@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Checkout — Mini Shop</title>
+  <link rel="stylesheet" href="../css/index.css">
+  <style>main{padding:20px} .checkout-form{max-width:600px;margin:0 auto} .form-group{margin-bottom:15px} label{display:block;margin-bottom:5px} input,select{width:100%;padding:8px;border:1px solid #ddd;border-radius:4px}</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=50&h=50&fit=crop" alt="Bandera de los Sombrero de Paja" style="border-radius:50%;margin-right:10px;">
+                <div>
+                    <div style="line-height:1; font-weight:700;">Mini Shop</div>
+                    <div style="font-size:11px;opacity:0.85;margin-top:2px">Tech</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="../index.html" class="nav-link">Inicio</a>
+                <div class="nav-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">Productos</a>
+                    <div class="dropdown-menu">
+                        <a href="celulares.html">Celulares</a>
+                        <a href="laptops.html">Laptops</a>
+                    </div>
+                </div>
+                <a href="build-pc.html" class="nav-link">Armar PC</a>
+                <a href="cart.html" class="nav-link">Carrito</a>
+            </nav>
+            <div class="sidebar-tab">&lt;</div>
+        </aside>
+        <main class="main-content">
+  <main>
+    <h1>Checkout</h1>
+    <div class="checkout-form">
+      <div id="checkout-items"></div>
+      <div id="checkout-total" style="font-weight:700;margin:20px 0"></div>
+      <form id="payment-form">
+        <div class="form-group">
+          <label for="name">Nombre Completo:</label>
+          <input type="text" id="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" required>
+        </div>
+        <div class="form-group">
+          <label for="address">Dirección:</label>
+          <input type="text" id="address" required>
+        </div>
+        <div class="form-group">
+          <label for="card">Número de Tarjeta:</label>
+          <input type="text" id="card" required>
+        </div>
+        <div class="form-group">
+          <label for="expiry">Fecha de Expiración (MM/YY):</label>
+          <input type="text" id="expiry" required>
+        </div>
+        <div class="form-group">
+          <label for="cvv">CVV:</label>
+          <input type="text" id="cvv" required>
+        </div>
+        <button type="submit" style="background:var(--accent);color:#fff;border:0;padding:10px 20px;border-radius:8px;font-weight:700;width:100%">Completar Compra</button>
+      </form>
+    </div>
+        </main>
+    </div>
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Mini Shop</h4>
+                <p>Tu tienda de tecnología. Especializados en productos premium y configuraciones personalizadas.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p>Email: samuel.brand181@pascualbravo.edu.co</p>
+                <p>Teléfono: +57 ...</p>
+                <p>Dirección: ...</p>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="/pages/celulares.html">Celulares</a></li>
+                    <li><a href="/pages/laptops.html">Laptops</a></li>
+                    <li><a href="/pages/build-pc.html">Armar PC</a></li>
+                    <li><a href="/pages/cart.html">Carrito</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Síguenos</h4>
+                <p>Redes sociales y más información próximamente.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Institución Educativa</h4>
+                <img src="https://images.unsplash.com/photo-1565688534245-05d6b5be184a?w=200&h=100&fit=crop" alt="Institución Educativa" style="width:100%;max-width:200px;border-radius:8px;">
+                <p>Proyecto desarrollado en colaboración con instituciones educativas.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Mini Shop. Todos los derechos reservados. Diseñado con pasión por la tecnología.</p>
+        </div>
+    </footer>
+  <script src="../js/index.js" defer></script>
+  <script>
+    const checkoutItems = document.getElementById('checkout-items');
+    const checkoutTotal = document.getElementById('checkout-total');
+    const paymentForm = document.getElementById('payment-form');
+
+    function loadCheckout() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      checkoutItems.innerHTML = '';
+      let total = 0;
+      if (cart.length === 0) {
+        checkoutItems.innerHTML = '<p>No hay items en el carrito.</p>';
+        return;
+      }
+      cart.forEach((item) => {
+        const itemDiv = document.createElement('div');
+        itemDiv.style.border = '1px solid #ddd';
+        itemDiv.style.padding = '10px';
+        itemDiv.style.marginBottom = '10px';
+        itemDiv.innerHTML = `
+          <h3>${item.name}</h3>
+          <p>Precio: $${item.price}</p>
+          ${item.components ? `<p>Componentes: ${item.components.join(', ')}</p>` : ''}
+        `;
+        checkoutItems.appendChild(itemDiv);
+        total += item.price;
+      });
+      checkoutTotal.textContent = `Total: $${total.toFixed(2)}`;
+    }
+
+    paymentForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('¡Compra completada con éxito! Gracias por elegir Mini Shop.');
+      localStorage.removeItem('cart');
+      window.location.href = '../index.html';
+    });
+
+    loadCheckout();
+  </script>
+</body>
+</html>

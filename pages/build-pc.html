@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Armar PC — Mini Shop</title>
+  <link rel="stylesheet" href="../css/index.css">
+  <style>main{padding:20px} .configurator{display:flex;gap:20px;flex-wrap:wrap} .component{flex:1;min-width:250px} select{width:100%;padding:8px} #summary{margin-top:20px;padding:20px;border:1px solid #ddd}</style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=50&h=50&fit=crop" alt="Bandera de los Sombrero de Paja" style="border-radius:50%;margin-right:10px;">
+                <div>
+                    <div style="line-height:1; font-weight:700;">Mini Shop</div>
+                    <div style="font-size:11px;opacity:0.85;margin-top:2px">Tech</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="../index.html" class="nav-link">Inicio</a>
+                <div class="nav-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">Productos</a>
+                    <div class="dropdown-menu">
+                        <a href="celulares.html">Celulares</a>
+                        <a href="laptops.html">Laptops</a>
+                    </div>
+                </div>
+                <a href="build-pc.html" class="nav-link">Armar PC</a>
+                <a href="cart.html" class="nav-link">Carrito</a>
+            </nav>
+            <div class="sidebar-tab">&lt;</div>
+        </aside>
+        <main class="main-content">
+  <main>
+    <h1>¡Configurador de PC Ultimate con IA!</h1>
+    <p>¡Bienvenido al configurador más avanzado del universo! Nuestra IA integrada te guía para elegir los mejores componentes según tus necesidades. ¡Conviértete en el rey del gaming, el maestro de la productividad o el creador de contenido supremo! 🚀</p>
+    
+    <div class="recommendation">
+      <h3>¿Para qué usarás tu PC? (Selecciona para recomendaciones inteligentes)</h3>
+      <select id="usage">
+        <option value="">Elige tu uso principal</option>
+        <option value="gaming">Gaming de alto rendimiento</option>
+        <option value="work">Trabajo/Productividad</option>
+        <option value="creative">Creación de contenido</option>
+        <option value="budget">Presupuesto limitado</option>
+      </select>
+      <p id="ai-tip">¡Elige una opción para recibir recomendaciones personalizadas!</p>
+    </div>
+    <div class="configurator">
+      <div class="component">
+        <label for="cpu">CPU (Procesador):</label>
+        <select id="cpu">
+          <option value="">Seleccionar</option>
+          <option value="ryzen9" data-price="2396000" data-socket="AM5" data-type="high-end">AMD Ryzen 9 7950X - $2.396.000 COP (¡El rey de los núcleos!)</option>
+          <option value="intel13" data-price="2356000" data-socket="LGA1700" data-type="high-end">Intel Core i9-13900K - $2.356.000 COP (¡Poder Intel puro!)</option>
+          <option value="ryzen7" data-price="1596000" data-socket="AM5" data-type="mid">AMD Ryzen 7 7700X - $1.596.000 COP (¡Equilibrio perfecto!)</option>
+          <option value="intel11" data-price="1556000" data-socket="LGA1700" data-type="mid">Intel Core i7-13700K - $1.556.000 COP (¡Rendimiento sin límites!)</option>
+          <option value="ryzen5" data-price="796000" data-socket="AM5" data-type="budget">AMD Ryzen 5 7600X - $796.000 COP (¡Asequible y potente!)</option>
+        </select>
+      </div>
+      <div class="component">
+        <label for="gpu">GPU (Tarjeta Gráfica):</label>
+        <select id="gpu">
+          <option value="">Seleccionar</option>
+          <option value="rtx4090" data-price="6396000" data-type="ultra">NVIDIA RTX 4090 - $6.396.000 COP (¡La bestia gráfica!)</option>
+          <option value="rtx4080" data-price="4796000" data-type="high">NVIDIA RTX 4080 - $4.796.000 COP (¡Gaming 4K fluido!)</option>
+          <option value="rtx4070" data-price="3196000" data-type="mid">NVIDIA RTX 4070 - $3.196.000 COP (¡Excelente relación calidad-precio!)</option>
+          <option value="rx7900xt" data-price="3596000" data-type="high">AMD RX 7900 XT - $3.596.000 COP (¡Poder AMD para creadores!)</option>
+          <option value="rtx3060" data-price="1596000" data-type="budget">NVIDIA RTX 3060 - $1.596.000 COP (¡Gaming accesible!)</option>
+        </select>
+      </div>
+      <div class="component">
+        <label for="ram">RAM (Memoria):</label>
+        <select id="ram">
+          <option value="">Seleccionar</option>
+          <option value="64gb-ddr5" data-price="1596000" data-type="high">64GB DDR5 6000MHz - $1.596.000 COP (¡Memoria para titanes!)</option>
+          <option value="32gb-ddr5" data-price="796000" data-type="mid">32GB DDR5 5600MHz - $796.000 COP (¡Suficiente para todo!)</option>
+          <option value="16gb-ddr4" data-price="396000" data-type="budget">16GB DDR4 3200MHz - $396.000 COP (¡Básico pero confiable!)</option>
+        </select>
+      </div>
+      <div class="component">
+        <label for="motherboard">Motherboard (Placa Base):</label>
+        <select id="motherboard">
+          <option value="">Seleccionar</option>
+          <option value="x670e" data-price="1996000" data-socket="AM5" data-type="high">ASUS ROG Strix X670E-E - $1.996.000 COP (¡Placa premium para overclocking extremo!)</option>
+          <option value="b650" data-price="996000" data-socket="AM5" data-type="mid">MSI B650 Tomahawk - $996.000 COP (¡Equilibrada y versátil!)</option>
+          <option value="a520" data-price="396000" data-socket="AM5" data-type="budget">Gigabyte A520M DS3H - $396.000 COP (¡Económica y funcional!)</option>
+          <option value="z790" data-price="1916000" data-socket="LGA1700" data-type="high">ASUS ROG Strix Z790-E - $1.916.000 COP (¡Poder Intel máximo!)</option>
+          <option value="b660" data-price="796000" data-socket="LGA1700" data-type="mid">MSI B660 Mortar - $796.000 COP (¡Estabilidad Intel!)</option>
+        </select>
+      </div>
+      <div class="component">
+        <label for="storage">Almacenamiento (SSD):</label>
+        <select id="storage">
+          <option value="">Seleccionar</option>
+          <option value="2tb-nvme" data-price="1196000" data-type="high">SSD 2TB NVMe Gen4 - $1.196.000 COP (¡Velocidad de luz!)</option>
+          <option value="1tb-nvme" data-price="596000" data-type="mid">SSD 1TB NVMe Gen3 - $596.000 COP (¡Rápido y confiable!)</option>
+          <option value="512gb-sata" data-price="316000" data-type="budget">SSD 512GB SATA - $316.000 COP (¡Básico pero suficiente!)</option>
+        </select>
+      </div>
+      <div class="component">
+        <label for="psu">PSU (Fuente de Poder):</label>
+        <select id="psu">
+          <option value="">Seleccionar</option>
+          <option value="1000w-platinum" data-price="796000" data-type="high">1000W 80+ Platinum - $796.000 COP (¡Eficiencia máxima!)</option>
+          <option value="850w-gold" data-price="636000" data-type="mid">850W 80+ Gold - $636.000 COP (¡Equilibrado y potente!)</option>
+          <option value="650w-bronze" data-price="356000" data-type="budget">650W 80+ Bronze - $356.000 COP (¡Económico y funcional!)</option>
+        </select>
+      </div>
+      <div class="component">
+        <label for="cooler">Cooler (Enfriamiento):</label>
+        <select id="cooler">
+          <option value="">Seleccionar</option>
+          <option value="aio-360" data-price="596000" data-type="high">AIO 360mm Liquid Cooler - $596.000 COP (¡Enfriamiento líquido premium!)</option>
+          <option value="air-cooler" data-price="316000" data-type="mid">Air Cooler Tower - $316.000 COP (¡Eficiente y silencioso!)</option>
+          <option value="stock" data-price="0" data-type="budget">Cooler Stock - $0 (¡Incluido con CPU!)</option>
+        </select>
+      </div>
+      <div class="component">
+        <label for="case">Case (Gabinete):</label>
+        <select id="case">
+          <option value="">Seleccionar</option>
+          <option value="full-tower" data-price="796000" data-type="high">Full Tower RGB - $796.000 COP (¡Espacio ilimitado!)</option>
+          <option value="mid-tower" data-price="516000" data-type="mid">Mid Tower ATX - $516.000 COP (¡Equilibrado y popular!)</option>
+          <option value="mini-itx" data-price="316000" data-type="budget">Mini-ITX Compact - $316.000 COP (¡Pequeño pero poderoso!)</option>
+        </select>
+      </div>
+      <div class="component">
+        <label for="monitor">Monitor:</label>
+        <select id="monitor">
+          <option value="">Seleccionar</option>
+          <option value="4k-144hz" data-price="2796000" data-type="high">27" 4K 144Hz - $2.796.000 COP (¡Gaming ultra premium!)</option>
+          <option value="1440p-165hz" data-price="1596000" data-type="mid">27" 1440p 165Hz - $1.596.000 COP (¡Excelente para gaming!)</option>
+          <option value="1080p-60hz" data-price="796000" data-type="budget">24" 1080p 60Hz - $796.000 COP (¡Básico y funcional!)</option>
+        </select>
+      </div>
+      <div class="component">
+        <label for="keyboard">Teclado:</label>
+        <select id="keyboard">
+          <option value="">Seleccionar</option>
+          <option value="mechanical-rgb" data-price="596000" data-type="high">Mecánico RGB - $596.000 COP (¡Iluminación épica!)</option>
+          <option value="gaming-membrane" data-price="316000" data-type="mid">Gaming Membrane - $316.000 COP (¡Rápido y cómodo!)</option>
+          <option value="basic" data-price="116000" data-type="budget">Básico USB - $116.000 COP (¡Funcional y económico!)</option>
+        </select>
+      </div>
+      <div class="component">
+        <label for="mouse">Mouse:</label>
+        <select id="mouse">
+          <option value="">Seleccionar</option>
+          <option value="gaming-wireless" data-price="396000" data-type="high">Gaming Inalámbrico - $396.000 COP (¡Precisión láser!)</option>
+          <option value="wired-ergonomic" data-price="196000" data-type="mid">Ergonómico Cableado - $196.000 COP (¡Comodidad todo el día!)</option>
+          <option value="basic-optical" data-price="76000" data-type="budget">Óptico Básico - $76.000 COP (¡Sencillo y efectivo!)</option>
+        </select>
+      </div>
+    </div>
+    <div id="summary">
+      <h2>Resumen de tu PC</h2>
+      <ul id="summary-list"></ul>
+      <p>Total: $<span id="total">0</span> COP</p>
+      <button id="add-to-cart" style="background:var(--accent);color:#fff;border:0;padding:10px 20px;border-radius:8px;font-weight:700">Añadir al carrito</button>
+    </div>
+        </main>
+    </div>
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Mini Shop</h4>
+                <p>Tu tienda de tecnología. Especializados en productos premium y configuraciones personalizadas.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p>Email: samuel.brand181@pascualbravo.edu.co</p>
+                <p>Teléfono: +57 ...</p>
+                <p>Dirección: ...</p>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="/pages/celulares.html">Celulares</a></li>
+                    <li><a href="/pages/laptops.html">Laptops</a></li>
+                    <li><a href="/pages/build-pc.html">Armar PC</a></li>
+                    <li><a href="/pages/cart.html">Carrito</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Síguenos</h4>
+                <p>Redes sociales y más información próximamente.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Hecho por el programador Samuel Brand Gaviria</h4>
+                <img src="https://images.unsplash.com/photo-1565688534245-05d6b5be184a?w=200&h=100&fit=crop" alt="Institución Educativa" style="width:100%;max-width:200px;border-radius:8px;">
+                <p>Proyecto desarrollado con pasión por la tecnología.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Mini Shop. Todos los derechos reservados. Diseñado con pasión por la tecnología.</p>
+        </div>
+    </footer>
+  <script src="../js/index.js" defer></script>
+  <script>
+    let components = {};
+    const selects = document.querySelectorAll('select');
+    const summaryList = document.getElementById('summary-list');
+    const totalSpan = document.getElementById('total');
+    const addToCartBtn = document.getElementById('add-to-cart');
+    const usageSelect = document.getElementById('usage');
+    const aiTip = document.getElementById('ai-tip');
+
+    function recommendComponents(usage) {
+      const recommendations = {
+        gaming: { cpu: 'high-end', gpu: 'ultra', ram: 'high', motherboard: 'high', storage: 'high', psu: 'high', cooler: 'high', case: 'high', monitor: 'high', keyboard: 'high', mouse: 'high' },
+        work: { cpu: 'mid', gpu: 'mid', ram: 'mid', motherboard: 'mid', storage: 'mid', psu: 'mid', cooler: 'mid', case: 'mid', monitor: 'mid', keyboard: 'mid', mouse: 'mid' },
+        creative: { cpu: 'high-end', gpu: 'high', ram: 'high', motherboard: 'high', storage: 'high', psu: 'high', cooler: 'high', case: 'high', monitor: 'high', keyboard: 'high', mouse: 'high' },
+        budget: { cpu: 'budget', gpu: 'budget', ram: 'budget', motherboard: 'budget', storage: 'budget', psu: 'budget', cooler: 'budget', case: 'budget', monitor: 'budget', keyboard: 'budget', mouse: 'budget' }
+      };
+      return recommendations[usage] || {};
+    }
+
+    function updateRecommendations() {
+      const usage = usageSelect.value;
+      if (!usage) {
+        aiTip.textContent = '¡Elige una opción para recibir recomendaciones personalizadas!';
+        return;
+      }
+      const recs = recommendComponents(usage);
+      aiTip.textContent = `¡Recomendaciones para ${usageSelect.selectedOptions[0].textContent}: Elige componentes de tipo ${Object.values(recs).join(', ')} para el mejor rendimiento!`;
+
+      // Resaltar opciones recomendadas
+      selects.forEach(select => {
+        if (select.id === 'usage') return;
+        const options = select.querySelectorAll('option');
+        options.forEach(option => {
+          if (option.value && option.dataset.type === recs[select.id]) {
+            option.style.fontWeight = 'bold';
+            option.style.color = 'var(--accent)';
+          } else {
+            option.style.fontWeight = 'normal';
+            option.style.color = '';
+          }
+        });
+      });
+    }
+
+    function updateSummary() {
+      summaryList.innerHTML = '';
+      let total = 0;
+      components = {};
+      selects.forEach(select => {
+        if (select.value && select.id !== 'usage') {
+          const option = select.querySelector(`option[value="${select.value}"]`);
+          const price = parseFloat(option.dataset.price);
+          total += price;
+          components[select.id] = { name: option.textContent, price };
+        }
+      });
+
+      // Validaciones de compatibilidad
+      const cpuSocket = document.getElementById('cpu').selectedOptions[0]?.dataset.socket;
+      const mbSocket = document.getElementById('motherboard').selectedOptions[0]?.dataset.socket;
+      if (cpuSocket && mbSocket && cpuSocket !== mbSocket) {
+        alert('¡Error! CPU y Motherboard no son compatibles (socket diferente). ¡Elige componentes compatibles!');
+        return;
+      }
+
+      for (const [key, comp] of Object.entries(components)) {
+        const li = document.createElement('li');
+        li.textContent = `${comp.name}`;
+        summaryList.appendChild(li);
+      }
+      totalSpan.textContent = total.toFixed(2);
+    }
+
+    usageSelect.addEventListener('change', updateRecommendations);
+    selects.forEach(select => {
+      if (select.id !== 'usage') select.addEventListener('change', updateSummary);
+    });
+
+    addToCartBtn.addEventListener('click', () => {
+      if (parseFloat(totalSpan.textContent) > 0) {
+        // Añadir al carrito localStorage
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        cart.push({ name: 'PC Personalizado', price: parseFloat(totalSpan.textContent), components: Object.values(components).map(c => c.name) });
+        localStorage.setItem('cart', JSON.stringify(cart));
+        alert('¡PC añadido al carrito con éxito! ¡Felicidades por tu nueva máquina!');
+        window.location.href = 'cart.html';
+      } else {
+        alert('¡Selecciona al menos un componente para armar tu PC!');
+      }
+    });
+  </script>
+</body>
+</html>
